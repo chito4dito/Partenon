@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sidebar Unificado</title>
+  <link rel="stylesheet" href="css/sidebar.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Sidebar Unificado -->
+  <div id="sidebar" class="sidebar">
+    <!-- Botón menú en modo cerrado -->
+    <div class="sidebar-icons">
+      <button id="btnSidebar" class="icon-btn" title="Abrir menú">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+
+    <!-- Panel abierto -->
+    <div class="sidebar-panel">
+      <!-- Header -->
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <i data-lucide="layers"></i>
+          <span>Navegación</span>
+        </div>
+        <button id="closeSidebar" class="close-btn" title="Cerrar menú">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Navegación principal -->
+        <div class="block">
+            <h3><i data-lucide="compass"></i> Módulos</h3>
+            <div class="subblock"><button data-module="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</button></div>
+            <div class="subblock"><button data-module="projects"><i data-lucide="folder"></i> Proyectos</button></div>
+            <div class="subblock"><button data-module="runrate"><i data-lucide="gauge"></i> Run@Rate</button></div>
+            <div class="subblock"><button data-module="gantt"><i data-lucide="calendar"></i> Gantt</button></div>
+            <div class="subblock"><button data-module="tools"><i data-lucide="tool"></i> Herramientas</button></div>
+            <div class="subblock"><button data-module="milestones"><i data-lucide="flag"></i> Hitos</button></div>
+            <div class="subblock"><button data-module="risks"><i data-lucide="alert-triangle"></i> Riesgos</button></div>
+            <div class="subblock"><button data-module="actions"><i data-lucide="list-checks"></i> Acciones</button></div>
+            <div class="subblock"><button data-module="audits"><i data-lucide="clipboard-check"></i> Auditorías</button></div>
+        </div>
+
+      <!-- Opciones -->
+      <div class="block">
+        <h3><i data-lucide="settings"></i> Opciones</h3>
+        <div class="subblock"><button id="btnToggleTheme"><i data-lucide="moon"></i> Tema Oscuro/Claro</button></div>
+        <div class="subblock"><button id="btnPrint"><i data-lucide="printer"></i> Imprimir</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <main>
+    <h1>Ejemplo de contenido</h1>
+    <p>Aquí se cargará el contenido de la página.</p>
+  </main>
+
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

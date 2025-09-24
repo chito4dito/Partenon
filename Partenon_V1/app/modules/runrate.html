@@ -1,0 +1,149 @@
+<!--
+  Run&Rate Module (MVP)
+
+  This file defines the markup for the Run&Rate dashboard.  It is intended to
+  be loaded into the `<main id="app"></main>` element of the Partenon V2
+  single‑page application.  The structure uses a semantic layout with a
+  header, a filter/search bar and a dynamic table.  Modal dialog markup is
+  included at the bottom of the file and toggled via JavaScript.  The
+  accompanying `runrate.js` script populates the table, handles form
+  interactions and communicates with the backend API.
+
+  Keep in mind that this file deliberately omits `<html>`, `<head>` and
+  `<body>` tags.  Those are provided by the main application.  Styling
+  classes referenced here (`container`, `btn`, `btn-primary`, `table`, etc.)
+  should already exist in the global stylesheet (`style.css`) shipped with
+  Partenon V2.  If they do not, the elements will still render reasonably
+  thanks to sensible base styling defined in `runrate.js`.
+-->
+
+<div id="runrate-module" class="runrate-module container py-4">
+  <!-- Header with title and new record button -->
+  <div class="d-flex justify-between align-center mb-3">
+    <h2 class="page-title">Run&amp;Rate</h2>
+    <button id="addRunRateBtn" class="btn btn-primary">
+      <!-- Button text is wrapped in a span for Lucide icon placement -->
+      <span>Nuevo ensayo Run&amp;Rate</span>
+    </button>
+  </div>
+
+  <!-- Filter and search controls -->
+  <div class="runrate-filters d-flex flex-wrap gap-2 mb-3">
+    <input
+      type="text"
+      id="searchInput"
+      class="form-control"
+      placeholder="Buscar..."
+      aria-label="Buscar por proyecto, cliente, referencia o responsable"
+    />
+    <select id="filterClient" class="form-select" aria-label="Filtrar por cliente">
+      <option value="">Cliente</option>
+      <!-- Options populated dynamically -->
+    </select>
+    <select id="filterProject" class="form-select" aria-label="Filtrar por proyecto">
+      <option value="">Proyecto</option>
+      <!-- Options populated dynamically -->
+    </select>
+    <select id="filterStatus" class="form-select" aria-label="Filtrar por resultado">
+      <option value="">Resultado</option>
+      <option value="OK">OK</option>
+      <option value="KO">KO</option>
+    </select>
+  </div>
+
+  <!-- Dynamic table listing Run&Rate tests -->
+  <div class="table-responsive">
+    <table id="runrateTable" class="table table-striped w-100">
+      <thead>
+        <tr>
+          <th>Proyecto</th>
+          <th>Cliente</th>
+          <th>Referencia</th>
+          <th>Responsable</th>
+          <th>Fecha</th>
+          <th>Resultado</th>
+          <th>Observaciones</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Rows rendered via runrate.js -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal for creating/editing a Run&Rate entry -->
+  <div id="runrateModal" class="modal" style="display:none;">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle" class="modal-title">Nueva prueba Run&amp;Rate</h3>
+          <button type="button" class="btn-close" id="closeModalBtn" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form id="runrateForm">
+            <div class="mb-3">
+              <label for="projectInput" class="form-label">Proyecto<span class="text-danger">*</span></label>
+              <input type="text" id="projectInput" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="clientInput" class="form-label">Cliente<span class="text-danger">*</span></label>
+              <input type="text" id="clientInput" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="referenceInput" class="form-label">Referencia<span class="text-danger">*</span></label>
+              <input type="text" id="referenceInput" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="responsibleInput" class="form-label">Responsable<span class="text-danger">*</span></label>
+              <input type="text" id="responsibleInput" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="dateInput" class="form-label">Fecha<span class="text-danger">*</span></label>
+              <input type="date" id="dateInput" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="statusInput" class="form-label">Resultado<span class="text-danger">*</span></label>
+              <select id="statusInput" class="form-select" required>
+                <option value="">Seleccionar...</option>
+                <option value="OK">OK</option>
+                <option value="KO">KO</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="remarksInput" class="form-label">Observaciones</label>
+              <textarea id="remarksInput" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="modal-footer d-flex justify-end gap-2">
+              <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End of Modal -->
+
+  <!-- Delete confirmation modal -->
+  <div id="deleteModal" class="modal" style="display:none;">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Eliminar prueba</h3>
+          <button type="button" class="btn-close" id="closeDeleteModalBtn" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>¿Seguro que deseas eliminar esta prueba Run&amp;Rate?</p>
+        </div>
+        <div class="modal-footer d-flex justify-end gap-2">
+          <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Include Lucide icons for consistent iconography.  Icons are initialised in runrate.js -->
+<script src="https://unpkg.com/lucide@latest"></script>
